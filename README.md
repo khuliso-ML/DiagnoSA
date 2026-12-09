@@ -1,11 +1,13 @@
 # DiagnoSA
 
+## Project overview
+
 DiagnoSA helps South African clinics screen chest X-rays for tuberculosis (TB) and other lung and heart conditions. An AI model suggests how urgent each case is, a clinician decides, and the patient gets a clear explanation in their own language.
 
 > **Research prototype. Not a medical device and not for clinical use.**
 > No trained model is included, so results are **simulated** until you add one.
 
-## How it works
+### How it works
 
 1. **Consent:** a nurse reads a short explanation aloud in the patient's language. Saying no does not affect care.
 2. **Screening:** the nurse records age, oxygen level, HIV status (optional), symptoms and risks, then uploads the X-ray.
@@ -15,7 +17,9 @@ DiagnoSA helps South African clinics screen chest X-rays for tuberculosis (TB) a
 
 The eight findings are TB, pneumonia, pleural effusion, cardiomegaly, consolidation, edema, pneumothorax and nodule/mass.
 
-## Built around the patient
+## Features
+
+**For patients**
 
 - Five languages: English, isiZulu, isiXhosa, Afrikaans and Sesotho
 - No result until a clinician signs off, and AI scores are never shown to patients
@@ -23,7 +27,29 @@ The eight findings are TB, pneumonia, pleural effusion, cardiomegaly, consolidat
 - Warnings to staff about danger signs, such as low oxygen or coughing blood
 - No AI reading for children under 15, as [WHO does not yet recommend it](https://www.who.int/news/item/11-06-2025-who-approves-six-software-products-for-computer-aided-detection-of-tb-on-chest-x-ray)
 
-## Getting started
+**For clinic staff**
+
+- AI scores for eight chest X-ray findings, with a heatmap showing where the model looked
+- Suggested urgency level and a review queue with the most urgent patients first
+- Prompts to consider a TB sputum test
+- Follow-up list, clinic dashboard and export to a patient records system (EMR)
+- Separate nurse, clinician and admin access, encrypted X-rays and an audit log
+
+## Technologies used
+
+| Area | Technology |
+|---|---|
+| Language | Python |
+| Web app | Streamlit |
+| AI model | DenseNet-121, run with ONNX Runtime or PyTorch |
+| Heatmaps | Grad-CAM (PyTorch) or occlusion maps (ONNX) |
+| Images and data | Pillow, NumPy, pandas |
+| Database | SQLite |
+| Security | Fernet encryption (`cryptography`), scrypt password hashing |
+| EMR connection | Requests, with FHIR-style JSON |
+| Testing | pytest, Streamlit AppTest |
+
+## Setup instructions
 
 You need Python 3 (tested on 3.14). In PowerShell, from this folder:
 
