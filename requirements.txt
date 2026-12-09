@@ -1,0 +1,9 @@
+streamlit>=1.50
+numpy
+pandas
+pillow
+cryptography
+requests
+onnxruntime
+# For tests only: pytest
+# Optional, for a PyTorch model with Grad-CAM heatmaps: torch torchvision
