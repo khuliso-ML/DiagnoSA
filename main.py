@@ -1,6 +1,6 @@
 """DiagnoSA - patient-centred chest X-ray support for South African clinics (pilot build).
 
-RESEARCH / DEMO ONLY. Not a medical device. Not for clinical use.
+RESEARCH / DEMO ONLY. Not a medical device. Not for clinical use Yet.
 Run:  streamlit run main.py
 """
 import hashlib
